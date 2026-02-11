@@ -1,0 +1,220 @@
+/**
+ * Vanilla DateTimePicker
+ */
+
+:root {
+    --vdp-primary-color: #6366f1;
+    --vdp-primary-hover: #4f46e5;
+    --vdp-primary-text: #fff;
+    --vdp-bg-color: #ffffff;
+    --vdp-border-color: #e2e8f0;
+    --vdp-text-color: #1e293b;
+    --vdp-muted-color: #94a3b8;
+    --vdp-hover-bg: #f1f5f9;
+    --vdp-disabled-color: #cbd5e1;
+    --vdp-today-bg: #fef3c7;
+    --vdp-today-hover-bg: #fde68a;
+    --vdp-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --vdp-radius: 12px;
+    --vdp-font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --vdp-z-index: 9999;
+}
+
+.datetimepicker {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: var(--vdp-z-index);
+    background: var(--vdp-bg-color);
+    border: 1px solid var(--vdp-border-color);
+    border-radius: var(--vdp-radius);
+    box-shadow: var(--vdp-shadow);
+    font-family: var(--vdp-font-family);
+    font-size: 14px;
+    color: var(--vdp-text-color);
+    padding: 12px;
+    width: 280px;
+    user-select: none;
+    animation: vdpFadeIn 0.2s ease-out;
+}
+
+@keyframes vdpFadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Header */
+.datetimepicker-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+}
+
+.datetimepicker-head span {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.datetimepicker-head .prev,
+.datetimepicker-head .next {
+    font-size: 20px;
+    padding: 0 5px;
+    color: var(--vdp-text-color);
+}
+
+.datetimepicker-head .prev:hover,
+.datetimepicker-head .next:hover,
+.datetimepicker-head .switch:hover {
+    background-color: var(--vdp-hover-bg);
+    border-radius: var(--vdp-radius);
+}
+
+.datetimepicker-head .switch {
+    flex-grow: 1;
+    text-align: center;
+    padding: 4px 0;
+}
+
+/* Body Container */
+.datetimepicker-body {
+    padding: 0 4px 4px 4px;
+}
+
+/* Table (Days View) */
+.table-condensed {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-condensed th {
+    text-align: center;
+    padding: 5px;
+    font-size: 12px;
+    color: var(--vdp-muted-color);
+}
+
+.table-condensed td {
+    text-align: center;
+    padding: 8px 5px;
+    cursor: pointer;
+    border-radius: var(--vdp-radius);
+}
+
+.table-condensed td:hover {
+    background: var(--vdp-hover-bg);
+}
+
+.table-condensed td.active,
+.table-condensed td.active:hover {
+    background: var(--vdp-primary-color);
+    color: var(--vdp-primary-text);
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);
+}
+
+.table-condensed td.today {
+    background-color: var(--vdp-today-bg);
+}
+
+.table-condensed td.today:hover {
+    background-color: var(--vdp-today-hover-bg);
+}
+
+.table-condensed td.today.active {
+    background: var(--vdp-primary-color);
+    color: var(--vdp-primary-text);
+}
+
+.table-condensed td.old,
+.table-condensed td.new {
+    color: var(--vdp-muted-color);
+}
+
+.table-condensed td.disabled,
+.table-condensed td.disabled:hover {
+    background: none;
+    color: var(--vdp-disabled-color);
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+/* Layout for Months, Years, Hours, Minutes */
+.datetimepicker-months,
+.datetimepicker-years,
+.datetimepicker-hours {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+}
+
+.datetimepicker-months span,
+.datetimepicker-years span,
+.datetimepicker-hours span {
+    display: block;
+    text-align: center;
+    cursor: pointer;
+    border-radius: var(--vdp-radius);
+    margin: 1%;
+}
+
+/* Specific Sizes */
+.datetimepicker-months span,
+.datetimepicker-years span {
+    width: 23%;
+    height: 40px;
+    line-height: 40px;
+}
+
+.datetimepicker-hours span {
+    width: 23%;
+    height: 30px;
+    line-height: 30px;
+}
+
+.datetimepicker-minutes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 5px;
+}
+
+.datetimepicker-minutes span {
+    display: block;
+    text-align: center;
+    cursor: pointer;
+    border-radius: var(--vdp-radius);
+    height: 30px;
+    line-height: 30px;
+}
+
+/* Hover & Active States for spans */
+.datetimepicker-months span:hover,
+.datetimepicker-years span:hover,
+.datetimepicker-hours span:hover,
+.datetimepicker-minutes span:hover {
+    background: var(--vdp-hover-bg);
+}
+
+.datetimepicker-months span.active,
+.datetimepicker-years span.active,
+.datetimepicker-hours span.active,
+.datetimepicker-minutes span.active {
+    background-color: var(--vdp-primary-color);
+    color: var(--vdp-primary-text);
+    text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.25);
+}
+
+.datetimepicker-months span.old,
+.datetimepicker-months span.new,
+.datetimepicker-years span.old,
+.datetimepicker-years span.new {
+    color: var(--vdp-muted-color);
+}
+
+.datetimepicker-months span.disabled,
+.datetimepicker-years span.disabled,
+.datetimepicker-hours span.disabled,
+.datetimepicker-minutes span.disabled {
+    background: none;
+    color: var(--vdp-disabled-color);
+    cursor: not-allowed;
+}

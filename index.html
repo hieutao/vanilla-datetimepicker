@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vanilla DateTimePicker Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/vanilla-datetimepicker.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --bg: #0f172a;
+            --text: #f8fafc;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top left, #1e1b4b, #0f172a);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: var(--primary);
+            filter: blur(150px);
+            opacity: 0.2;
+            top: 10%;
+            left: 10%;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 90%;
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(16px);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        h1 {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 2.5rem;
+            background: linear-gradient(to right, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            color: #94a3b8;
+            margin-bottom: 32px;
+            font-weight: 300;
+        }
+
+        .picker-group {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            text-align: left;
+        }
+
+        label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-left: 4px;
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 12px;
+        }
+
+        input {
+            flex: 1;
+            padding: 14px 20px;
+            font-size: 16px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            color: #f8fafc;
+            outline: none;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+        }
+
+        button {
+            padding: 0 24px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+
+        button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Vanilla Picker</h1>
+        <p>A lightweight, premium Date Time Picker for modern web applications.</p>
+
+        <div class="picker-group">
+            <label>Select Commencement Date</label>
+            <div class="input-wrapper">
+                <input type="text" id="dt_picker" placeholder="Pick a date..." readonly>
+                <button id="open_picker_btn">Open</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="src/vanilla-datetimepicker.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var picker = new DateTimePicker('#dt_picker', {
+                // Default: 'yyyy-MM-dd HH:mm'
+                format: 'yyyy-MM-dd HH:mm',
+
+                // Locale: 'en' or 'vi'
+                locale: 'en',
+
+                // Start Date: Current date and time
+                startDate: new Date(),
+
+                // End Date: 30 days from now
+                endDate: new Date(new Date().setDate(new Date().getDate() + 30)),
+
+                // Initial Date: If input is empty, open on this date
+                // initialDate: new Date(2025, 0, 1),
+
+                // Enable/Disable time picker (if false, will lock to days view)
+                enableTime: true,
+
+                // Minute step interval (default: 5)
+                minuteStep: 5,
+
+                // Day of the week start. 0 (Sunday) to 6 (Saturday)
+                weekStart: 1, // Monday
+
+                autoclose: true,
+            });
+
+            // Event listener example
+            picker.element.addEventListener('changeDate', function (e) {
+                console.log('Date changed: ', e.detail.date);
+            });
+
+            document.getElementById('open_picker_btn').addEventListener('click', function (e) {
+                e.stopPropagation();
+                picker.show();
+            });
+        });
+    </script>
+
+</body>
+
+</html>
